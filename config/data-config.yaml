@@ -1,0 +1,47 @@
+defaultDataSource: userdataCsv
+dataSources:
+  # Main test data source for Demoblaze tests
+  userdataCsv:
+    type: csv
+    file: src/test/resources/testdata/userdata.csv
+    delimiter: ","
+    description: "Test data for Signup, Login, AddToCart, and RemoveFromCart tests"
+  
+  # Legacy test data (kept for backward compatibility)
+  usersCsv:
+    type: csv
+    file: src/test/resources/testdata/users.csv
+    delimiter: ","
+    description: "Legacy test data file"
+    enabled: false
+  
+  # API data source (placeholder for future use)
+  apiUsers:
+    type: rest
+    endpoint: https://api.example.com/users
+    enabled: false
+    description: "REST API data source (not implemented)"
+
+# Test configurations
+testConfigurations:
+  signup:
+    dataSource: userdataCsv
+    description: "Sign up test with CSV data"
+  
+  login:
+    dataSource: userdataCsv
+    description: "Login test - positive and negative scenarios"
+    negativeTests:
+      - wrongPassword
+      - nonExistentUser
+      - emptyFields
+  
+  addToCart:
+    dataSource: userdataCsv
+    description: "Add to cart test - requires login first"
+    dependsOn: login
+  
+  removeFromCart:
+    dataSource: userdataCsv
+    description: "Remove from cart test - requires item in cart"
+    dependsOn: addToCart

@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="selenium-data-driven-suite">
+    <test name="demoblaze-tests">
+        <classes>
+            <class name="com.example.tests.SignupTest"/>
+            <class name="com.example.tests.LoginTest"/>
+            <class name="com.example.tests.AddToCartTest"/>
+            <class name="com.example.tests.RemoveFromCartTest"/>
+        </classes>
+    </test>
+</suite>

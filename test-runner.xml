@@ -1,0 +1,71 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<!--
+    Test Runner Suite - Demoblaze Automation Tests
+    Execution Order:
+    1. Signup Test
+    2. Login Negative Tests (Wrong Password, Empty Fields, Non-existent User)
+    3. Login Positive Test
+    4. Add to Cart and Purchase Test
+    5. Add to Cart and Remove Item Test
+-->
+<suite name="Demoblaze Test Runner Suite" verbose="2" parallel="false">
+    
+    <!-- Test 1: Signup Test -->
+    <test name="01-Signup-Test" preserve-order="true">
+        <classes>
+            <class name="com.example.tests.SignupTest">
+                <methods>
+                    <include name="testSignUp"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Test 2: Login Negative Tests -->
+    <test name="02-Login-Negative-Tests" preserve-order="true">
+        <classes>
+            <class name="com.example.tests.LoginTest">
+                <methods>
+                    <include name="testLoginWithWrongPassword"/>
+                    <include name="testLoginWithEmptyFields"/>
+                    <include name="testLoginWithNonExistentUser"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Test 3: Login Positive Test -->
+    <test name="03-Login-Positive-Test" preserve-order="true">
+        <classes>
+            <class name="com.example.tests.LoginTest">
+                <methods>
+                    <include name="testLogin"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Test 4: Add to Cart and Purchase Test -->
+    <test name="04-AddToCart-and-Purchase-Test" preserve-order="true">
+        <classes>
+            <class name="com.example.tests.PurchaseTest">
+                <methods>
+                    <include name="testPurchase"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Test 5: Add to Cart and Remove Item Test -->
+    <test name="05-AddToCart-and-Remove-Test" preserve-order="true">
+        <classes>
+            <class name="com.example.tests.RemoveFromCartTest">
+                <methods>
+                    <include name="testRemoveFromCart"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
+

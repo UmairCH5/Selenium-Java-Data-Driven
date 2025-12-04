@@ -1,0 +1,6 @@
+com\example\tests\AddToCartTest.class
+com\example\tests\SignupTest.class
+com\example\tests\PurchaseTest.class
+com\example\tests\TestDataHelper.class
+com\example\tests\LoginTest.class
+com\example\tests\RemoveFromCartTest.class

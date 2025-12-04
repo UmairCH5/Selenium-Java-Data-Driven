@@ -1,0 +1,3 @@
+username,password,success,message
+Admin,admin123,true,
+invalidUser,badPassword,false,Invalid credentials
